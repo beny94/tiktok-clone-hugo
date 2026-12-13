@@ -1314,33 +1314,38 @@ html, body {
   /* Mobile App Feed Layout */
   .tt-main-wrapper {
     height: 100vh;
+    height: 100dvh; /* Dynamic viewport height untuk browser dengan toolbar mobile */
   }
   .feed-item {
     height: 100vh;
+    height: 100dvh;
     min-height: 100vh;
+    min-height: 100dvh;
     padding: 0;
   }
   .post-screen {
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     border-radius: 0;
     border: none;
     box-shadow: none;
-    padding: 60px 16px calc(var(--tt-bottom-nav-height) + 14px) 16px;
+    /* Beri jarak aman bawah yang cukup agar tidak tertutup dock bottom nav + toolbar browser */
+    padding: 56px 16px calc(var(--tt-bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 24px) 16px;
     background: transparent;
   }
   
   /* Geser area caption teks agar tidak tertimpa oleh action bar kanan */
   .screen-caption-area {
-    max-width: calc(100vw - 84px);
-    padding-bottom: 6px;
+    max-width: calc(100vw - 86px);
+    padding-bottom: 8px;
     gap: 8px;
   }
 
   .post-action-bar {
     position: absolute;
     right: 8px;
-    bottom: calc(var(--tt-bottom-nav-height) + 14px);
+    bottom: calc(var(--tt-bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 24px);
     margin-left: 0;
     gap: 12px;
     z-index: 25;
@@ -1391,14 +1396,14 @@ html, body {
     bottom: 0;
     left: 0;
     right: 0;
-    height: var(--tt-bottom-nav-height);
+    height: calc(var(--tt-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
     background-color: #000000;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
     align-items: center;
     justify-content: space-around;
     z-index: 60;
-    padding-bottom: env(safe-area-inset-bottom, 0);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   .mobile-nav-btn {
     background: none;
@@ -1445,15 +1450,36 @@ html, body {
   .modal-content {
     width: 100%;
     max-width: 100%;
-    height: 92vh;
-    max-height: 92vh;
+    height: 90vh;
+    height: 90dvh;
+    max-height: 90vh;
+    max-height: 90dvh;
     border-radius: 20px 20px 0 0;
     position: absolute;
     bottom: 0;
     border-bottom: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-header {
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    background: #141416;
+    z-index: 30;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .modal-close {
+    font-size: 1.4rem;
+    padding: 6px 10px;
+    line-height: 1;
   }
   .modal-body {
-    padding: 16px 18px 40px 18px;
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 18px calc(env(safe-area-inset-bottom, 0px) + 50px) 18px;
   }
   .modal-body h1 {
     font-size: 1.35rem;
