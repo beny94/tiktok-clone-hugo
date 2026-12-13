@@ -1,0 +1,8 @@
+baseURL = 'https://petir.biz.id/'
+locale = 'id-ID'
+title = 'petir.biz.id'
+buildFuture = true
+
+[params]
+  author = "@benyputrapetir"
+  bio = "DevOps, Cloud, & Tech Notes"

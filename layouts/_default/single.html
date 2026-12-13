@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ .Title }} - {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/tiktok.css" | relURL }}">
+  <style>
+    .single-page-wrapper {
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--tt-accent-cyan);
+      text-decoration: none;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body style="overflow-y: auto; background: #0c0d0e;">
+  <div class="single-page-wrapper">
+    <a href="/" class="back-btn">← Kembali ke FYP Feed</a>
+    <h1>{{ .Title }}</h1>
+    <div style="color: rgba(255,255,255,0.5); margin: 12px 0 24px;">
+      Ditulis oleh {{ with .Params.author }}{{ . }}{{ else }}@benyputrapetir{{ end }} • {{ .Date.Format "02 Jan 2006" }}
+    </div>
+    <div class="modal-text">
+      {{ .Content }}
+    </div>
+  </div>
+</body>
+</html>

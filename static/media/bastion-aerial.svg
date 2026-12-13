@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cloudBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020b14"/>
+      <stop offset="50%" stop-color="#09203f"/>
+      <stop offset="100%" stop-color="#194a6e"/>
+    </linearGradient>
+    <filter id="cloudGlow">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#cloudBg)"/>
+
+  <!-- Aerial Hexagon Topology Nodes -->
+  <g opacity="0.3" stroke="#25f4ee" stroke-width="1.5" fill="none">
+    <polygon points="360,200 440,245 440,335 360,380 280,335 280,245"/>
+    <polygon points="200,380 280,425 280,515 200,560 120,515 120,425"/>
+    <polygon points="520,380 600,425 600,515 520,560 440,515 440,425"/>
+    <polygon points="360,560 440,605 440,695 360,740 280,695 280,605"/>
+    <!-- Connection beams -->
+    <line x1="360" y1="380" x2="360" y2="560" stroke-dasharray="6,6"/>
+    <line x1="280" y1="335" x2="200" y2="380"/>
+    <line x1="440" y1="335" x2="520" y2="380"/>
+  </g>
+
+  <!-- Big Glowing Shield / Bastion Gateway -->
+  <g transform="translate(360, 480)" filter="url(#cloudGlow)">
+    <path d="M0,-140 L120,-80 L120,60 Q120,160 0,200 Q-120,160 -120,60 L-120,-80 Z" fill="rgba(37,244,238,0.12)" stroke="#25f4ee" stroke-width="6"/>
+    <!-- Keyhole / Secure lock -->
+    <circle cx="0" cy="10" r="32" fill="#25f4ee"/>
+    <polygon points="-16,25 16,25 24,90 -24,90" fill="#25f4ee"/>
+  </g>
+
+  <g transform="translate(360, 230)">
+    <rect x="-170" y="-30" width="340" height="60" rx="30" fill="rgba(37,244,238,0.15)" stroke="#25f4ee" stroke-width="2"/>
+    <text x="0" y="8" fill="#25f4ee" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="20" text-anchor="middle">🛡️ GCP Cloud Bastion IAP</text>
+  </g>
+</svg>

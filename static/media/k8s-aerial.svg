@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgK8s" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="helmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#326ce5"/>
+      <stop offset="100%" stop-color="#00f2fe"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <rect width="100%" height="100%" fill="url(#bgK8s)"/>
+  
+  <!-- Cyber perspective grid (aerial view) -->
+  <g opacity="0.25">
+    <path d="M-200,900 L920,900 M-200,950 L920,950 M-200,1020 L920,1020 M-200,1110 L920,1110 M-200,1220 L920,1220" stroke="#326ce5" stroke-width="2"/>
+    <path d="M360,750 L0,1280 M360,750 L180,1280 M360,750 L360,1280 M360,750 L540,1280 M360,750 L720,1280" stroke="#326ce5" stroke-width="2"/>
+  </g>
+
+  <!-- Big Glowing Kubernetes Helm Wheel -->
+  <g transform="translate(360, 480)" filter="url(#glow)">
+    <circle r="160" fill="none" stroke="url(#helmGrad)" stroke-width="6" opacity="0.4"/>
+    <circle r="120" fill="none" stroke="#00f2fe" stroke-width="12" stroke-dasharray="24 16"/>
+    <circle r="60" fill="#326ce5" opacity="0.6"/>
+    <!-- 7 Spokes -->
+    <path d="M0,-120 L0,-160 M104,-60 L140,-80 M104,60 L140,80 M0,120 L0,160 M-104,60 L-140,80 M-104,-60 L-140,-80" stroke="#00f2fe" stroke-width="14" stroke-linecap="round"/>
+    <circle r="30" fill="#ffffff"/>
+  </g>
+
+  <!-- Status alert badge banner -->
+  <g transform="translate(360, 240)">
+    <rect x="-160" y="-30" width="320" height="60" rx="30" fill="rgba(254,44,85,0.2)" stroke="#fe2c55" stroke-width="2"/>
+    <text x="0" y="8" fill="#fe2c55" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="22" text-anchor="middle">⚠️ OOMKilled Detected</text>
+  </g>
+</svg>
