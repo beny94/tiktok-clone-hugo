@@ -886,9 +886,17 @@ html, body {
   font-size: 0.88em;
   color: var(--tt-accent-cyan);
 }
-.modal-text pre {
-  background: #0d0d11;
-  padding: 16px;
+.modal-text .highlight,
+.markdown-body .highlight {
+  position: relative;
+  margin: 16px 0;
+}
+.modal-text pre,
+.markdown-body pre {
+  position: relative;
+  background: #181825 !important;
+  padding: 14px 16px;
+  padding-top: 36px !important; /* Space for the top copy bar */
   border-radius: 10px;
   margin: 16px 0;
   overflow-x: auto;
@@ -896,13 +904,44 @@ html, body {
   border: 1px solid rgba(255, 255, 255, 0.14);
   max-width: 100%;
 }
-.modal-text pre code {
-  background: transparent;
+.modal-text pre code,
+.markdown-body pre code {
+  background: transparent !important;
   padding: 0;
-  color: #e2e8f0;
-  font-size: 0.86rem;
+  color: #cdd6f4;
+  font-size: 0.84rem;
   line-height: 1.5;
   display: block;
+}
+
+/* Tombol Copy Code */
+.code-copy-btn {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 10;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.code-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+.code-copy-btn.copied {
+  background: #25f4ee;
+  color: #000000;
+  border-color: #25f4ee;
 }
 
 /* Blockquote */
@@ -1430,8 +1469,10 @@ html, body {
     border-radius: 10px;
     margin: 10px 0 14px 0;
   }
-  .modal-text pre {
+  .modal-text pre,
+  .markdown-body pre {
     padding: 12px;
+    padding-top: 36px !important;
     font-size: 0.8rem;
   }
 

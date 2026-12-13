@@ -14,7 +14,56 @@ let isFollowingAuthor = JSON.parse(localStorage.getItem(STORAGE_FOLLOWING_KEY) |
 
 document.addEventListener("DOMContentLoaded", () => {
   restorePersistedState();
+  initCodeCopyButtons();
 });
+
+// Otomatis tambahkan tombol Copy ke setiap code block (pre)
+function initCodeCopyButtons() {
+  const codeBlocks = document.querySelectorAll(".modal-text pre, .markdown-body pre");
+  codeBlocks.forEach((pre) => {
+    // Hindari duplikasi tombol jika sudah ada
+    if (pre.querySelector(".code-copy-btn")) return;
+
+    // Pastikan parent pre relative
+    pre.style.position = "relative";
+
+    const btn = document.createElement("button");
+    btn.className = "code-copy-btn";
+    btn.setAttribute("type", "button");
+    btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> <span>Salin</span>`;
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      
+      // Ambil teks code murni tanpa nomor baris (jika ada linenos)
+      const codeEl = pre.querySelector("code");
+      let textToCopy = "";
+      if (codeEl) {
+        // Jika ada tabel linenos bawaan hugo
+        const codeLines = codeEl.querySelectorAll("span > span:last-child");
+        if (codeLines.length > 0) {
+          textToCopy = Array.from(codeLines).map(l => l.innerText).join("\n");
+        } else {
+          textToCopy = codeEl.innerText;
+        }
+      } else {
+        textToCopy = pre.innerText;
+      }
+
+      navigator.clipboard.writeText(textToCopy.trim()).then(() => {
+        btn.classList.add("copied");
+        btn.innerHTML = `✓ <span>Tersalin!</span>`;
+        showToast("Kode berhasil disalin!");
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> <span>Salin</span>`;
+        }, 2000);
+      });
+    });
+
+    pre.appendChild(btn);
+  });
+}
 
 // Restore State ke UI saat load
 function restorePersistedState() {
