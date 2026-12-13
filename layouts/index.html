@@ -117,8 +117,27 @@
 
     <!-- Main TikTok Feed Container -->
     <main class="tt-feed-container" id="feed-container">
-      {{ range $index, $post := where .Site.RegularPages "Section" "posts" }}
-      <section class="feed-item" id="post-{{ $index }}" data-index="{{ $index }}" data-id="{{ .File.UniqueID }}" data-title="{{ .Title }}" data-permalink="{{ .Permalink }}" style="background: {{ with .Params.bg_gradient }}{{ . }}{{ else }}linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%){{ end }}">
+      {{ range $index, $post := .Site.RegularPages }}
+      {{ $mediaUrl := "" }}
+      {{ with .Params.media_url }}
+        {{ $mediaUrl = . }}
+      {{ else }}
+        {{ $imgMatch := findRE `!\[.*?\]\((.*?)\)` .RawContent 1 }}
+        {{ if gt (len $imgMatch) 0 }}
+          {{ $mediaUrl = replaceRE `!\[.*?\]\((.*?)\)` "$1" (index $imgMatch 0) }}
+        {{ end }}
+      {{ end }}
+
+      {{ $summaryText := "" }}
+      {{ with .Params.summary }}
+        {{ $summaryText = . }}
+      {{ else with .Params.description }}
+        {{ $summaryText = . }}
+      {{ else }}
+        {{ $summaryText = .Summary | truncate 150 }}
+      {{ end }}
+
+      <section class="feed-item" id="post-{{ $index }}" data-index="{{ $index }}" data-id="{{ .File.UniqueID }}" data-title="{{ .Title }}" data-permalink="{{ .Permalink }}" style="background: {{ with .Params.bg_gradient }}{{ . }}{{ else }}linear-gradient(135deg, #110e20 0%, #1f1c2c 50%, #0f172a 100%){{ end }}">
         
         <!-- Ambient Cyber Background Decor (Outside the phone card) -->
         <div class="post-bg-decor">
@@ -132,11 +151,11 @@
           
           <!-- Video / Media Background Layer INSIDE the Card -->
           <div class="post-media-container">
-            {{ if .Params.media_url }}
+            {{ if $mediaUrl }}
               <img 
-                src="{{ .Params.media_url | relURL }}" 
+                src="{{ $mediaUrl | safeURL }}" 
                 alt="{{ .Title }}" 
-                class="post-media-asset {{ if eq .Params.media_type "aerial" }}effect-aerial{{ else if eq .Params.media_type "gif" }}effect-gif{{ end }}" 
+                class="post-media-asset {{ if eq .Params.media_type "gif" }}effect-gif{{ else }}effect-aerial{{ end }}" 
                 loading="lazy"
               />
             {{ end }}
@@ -162,11 +181,7 @@
             <h2 class="post-headline">{{ .Title }}</h2>
             
             <div class="post-summary">
-              {{ with .Params.summary }}
-                {{ . }}
-              {{ else }}
-                {{ .Summary | truncate 150 }}
-              {{ end }}
+              {{ $summaryText }}
             </div>
 
             <!-- "Baca Selengkapnya" Clear Banner Button inside card -->
@@ -181,6 +196,9 @@
             <!-- Tags -->
             <div class="post-tags-row">
               {{ range .Params.tags }}
+                <span class="post-tag" onclick="event.stopPropagation(); quickSearch('{{ . }}')">#{{ . }}</span>
+              {{ end }}
+              {{ range .Params.categories }}
                 <span class="post-tag" onclick="event.stopPropagation(); quickSearch('{{ . }}')">#{{ . }}</span>
               {{ end }}
             </div>
@@ -385,10 +403,19 @@
 
       <!-- 3-Column Video Thumbnail Grid (TikTok Style) -->
       <div class="profile-video-grid" id="profile-video-grid">
-        {{ range $index, $post := where .Site.RegularPages "Section" "posts" }}
+        {{ range $index, $post := .Site.RegularPages }}
+        {{ $thumbUrl := "" }}
+        {{ with .Params.media_url }}
+          {{ $thumbUrl = . }}
+        {{ else }}
+          {{ $imgMatch := findRE `!\[.*?\]\((.*?)\)` .RawContent 1 }}
+          {{ if gt (len $imgMatch) 0 }}
+            {{ $thumbUrl = replaceRE `!\[.*?\]\((.*?)\)` "$1" (index $imgMatch 0) }}
+          {{ end }}
+        {{ end }}
         <div class="profile-grid-item" onclick="jumpFromProfileToFeed({{ $index }})">
-          {{ if .Params.media_url }}
-            <img src="{{ .Params.media_url | relURL }}" class="grid-thumbnail-img" alt="{{ .Title }}" loading="lazy" />
+          {{ if $thumbUrl }}
+            <img src="{{ $thumbUrl | safeURL }}" class="grid-thumbnail-img" alt="{{ .Title }}" loading="lazy" />
           {{ else }}
             <div class="grid-thumbnail-fallback" style="background: {{ with .Params.bg_gradient }}{{ . }}{{ else }}#222{{ end }}"></div>
           {{ end }}
@@ -433,15 +460,24 @@
         </div>
 
         <div class="desktop-profile-divider"></div>
-        <h4 class="desktop-posts-heading">Semua Postingan ({{ len (where .Site.RegularPages "Section" "posts") }})</h4>
+        <h4 class="desktop-posts-heading">Semua Postingan ({{ len .Site.RegularPages }})</h4>
 
         <!-- Grid of all posts -->
         <div class="desktop-all-posts-grid">
-          {{ range $index, $post := where .Site.RegularPages "Section" "posts" }}
+          {{ range $index, $post := .Site.RegularPages }}
+          {{ $deskThumbUrl := "" }}
+          {{ with .Params.media_url }}
+            {{ $deskThumbUrl = . }}
+          {{ else }}
+            {{ $imgMatch := findRE `!\[.*?\]\((.*?)\)` .RawContent 1 }}
+            {{ if gt (len $imgMatch) 0 }}
+              {{ $deskThumbUrl = replaceRE `!\[.*?\]\((.*?)\)` "$1" (index $imgMatch 0) }}
+            {{ end }}
+          {{ end }}
           <div class="desktop-post-card-thumb" onclick="closePostModal('modal-author-desktop'); scrollToPost({{ $index }})">
             <div class="thumb-media-wrapper">
-              {{ if .Params.media_url }}
-                <img src="{{ .Params.media_url | relURL }}" alt="{{ .Title }}" class="thumb-img" loading="lazy" />
+              {{ if $deskThumbUrl }}
+                <img src="{{ $deskThumbUrl | safeURL }}" alt="{{ .Title }}" class="thumb-img" loading="lazy" />
               {{ else }}
                 <div class="thumb-placeholder" style="background: {{ with .Params.bg_gradient }}{{ . }}{{ else }}#222{{ end }}"></div>
               {{ end }}
@@ -449,9 +485,20 @@
             </div>
             <div class="thumb-info">
               <h4 class="thumb-title">{{ .Title }}</h4>
-              <p class="thumb-snippet">{{ with .Params.summary }}{{ . | truncate 80 }}{{ else }}{{ .Summary | truncate 80 }}{{ end }}</p>
+              <p class="thumb-snippet">
+                {{ with .Params.summary }}
+                  {{ . | truncate 80 }}
+                {{ else with .Params.description }}
+                  {{ . | truncate 80 }}
+                {{ else }}
+                  {{ .Summary | truncate 80 }}
+                {{ end }}
+              </p>
               <div class="thumb-tags">
                 {{ range .Params.tags }}
+                  <span class="thumb-tag">#{{ . }}</span>
+                {{ end }}
+                {{ range .Params.categories }}
                   <span class="thumb-tag">#{{ . }}</span>
                 {{ end }}
               </div>

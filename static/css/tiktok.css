@@ -821,10 +821,22 @@ html, body {
   padding: 24px;
   overflow-y: auto;
   line-height: 1.7;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 .modal-body h1 {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   margin-bottom: 8px;
+  line-height: 1.35;
+}
+.modal-body h2 {
+  font-size: 1.25rem;
+  margin: 20px 0 10px 0;
+  line-height: 1.35;
+}
+.modal-body h3 {
+  font-size: 1.1rem;
+  margin: 16px 0 8px 0;
 }
 .modal-meta {
   font-size: 0.85rem;
@@ -837,23 +849,72 @@ html, body {
   margin: 16px 0;
 }
 .modal-text {
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: rgba(255, 255, 255, 0.9);
 }
-.modal-text code {
-  background: rgba(255, 255, 255, 0.12);
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-family: monospace;
+.modal-text p {
+  margin-bottom: 16px;
 }
-.modal-text pre {
-  background: #000;
-  padding: 14px;
-  border-radius: 8px;
-  margin: 14px 0;
-  overflow-x: auto;
+.modal-text ul, .modal-text ol {
+  margin: 0 0 16px 20px;
+}
+.modal-text li {
+  margin-bottom: 6px;
+}
+
+/* Gambar di dalam artikel */
+.modal-text img {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 16px 0 20px 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+/* Code block & inline code */
+.modal-text code {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+  font-size: 0.88em;
+  color: var(--tt-accent-cyan);
+}
+.modal-text pre {
+  background: #0d0d11;
+  padding: 16px;
+  border-radius: 10px;
+  margin: 16px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  max-width: 100%;
+}
+.modal-text pre code {
+  background: transparent;
+  padding: 0;
+  color: #e2e8f0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  display: block;
+}
+
+/* Blockquote */
+.modal-text blockquote {
+  border-left: 3px solid var(--tt-accent-red);
+  padding: 8px 16px;
+  margin: 16px 0;
+  background: rgba(254, 44, 85, 0.06);
+  border-radius: 0 8px 8px 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+}
+
 .modal-footer-action {
   margin-top: 24px;
   display: flex;
@@ -1344,12 +1405,29 @@ html, body {
   .modal-content {
     width: 100%;
     max-width: 100%;
-    height: 90vh;
-    max-height: 90vh;
+    height: 92vh;
+    max-height: 92vh;
     border-radius: 20px 20px 0 0;
     position: absolute;
     bottom: 0;
     border-bottom: none;
+  }
+  .modal-body {
+    padding: 16px 18px 40px 18px;
+  }
+  .modal-body h1 {
+    font-size: 1.35rem;
+  }
+  .modal-body h2 {
+    font-size: 1.15rem;
+  }
+  .modal-text img {
+    max-height: 320px;
+    margin: 12px 0 16px 0;
+  }
+  .modal-text pre {
+    padding: 12px;
+    font-size: 0.8rem;
   }
 
   /* =========================================================
