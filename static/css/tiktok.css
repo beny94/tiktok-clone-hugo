@@ -863,12 +863,13 @@ html, body {
 }
 
 /* Gambar di dalam artikel */
-.modal-text img {
+.modal-text img,
+.markdown-body img {
   display: block;
-  max-width: 100%;
+  max-width: 100% !important;
   width: 100%;
-  height: auto;
-  max-height: 480px;
+  height: auto !important;
+  max-height: 380px;
   object-fit: cover;
   border-radius: 12px;
   margin: 16px 0 20px 0;
@@ -1421,9 +1422,13 @@ html, body {
   .modal-body h2 {
     font-size: 1.15rem;
   }
-  .modal-text img {
-    max-height: 320px;
-    margin: 12px 0 16px 0;
+  .modal-text img,
+  .markdown-body img {
+    max-height: 220px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    border-radius: 10px;
+    margin: 10px 0 14px 0;
   }
   .modal-text pre {
     padding: 12px;
