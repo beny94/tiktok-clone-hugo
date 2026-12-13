@@ -152,12 +152,24 @@
           <!-- Video / Media Background Layer INSIDE the Card -->
           <div class="post-media-container">
             {{ if $mediaUrl }}
-              <img 
-                src="{{ $mediaUrl | safeURL }}" 
-                alt="{{ .Title }}" 
-                class="post-media-asset {{ if eq .Params.media_type "gif" }}effect-gif{{ else }}effect-aerial{{ end }}" 
-                loading="lazy"
-              />
+              {{ if or (eq .Params.media_type "video") (eq .Params.media_type "webm") (strings.HasSuffix (lower $mediaUrl) ".webm") (strings.HasSuffix (lower $mediaUrl) ".mp4") }}
+                <video 
+                  src="{{ $mediaUrl | safeURL }}" 
+                  class="post-media-asset effect-video" 
+                  autoplay 
+                  loop 
+                  muted 
+                  playsinline 
+                  preload="metadata"
+                ></video>
+              {{ else }}
+                <img 
+                  src="{{ $mediaUrl | safeURL }}" 
+                  alt="{{ .Title }}" 
+                  class="post-media-asset {{ if eq .Params.media_type "gif" }}effect-gif{{ else }}effect-aerial{{ end }}" 
+                  loading="lazy"
+                />
+              {{ end }}
             {{ end }}
             <div class="media-vignette-overlay"></div>
           </div>
@@ -415,7 +427,11 @@
         {{ end }}
         <div class="profile-grid-item" onclick="jumpFromProfileToFeed({{ $index }})">
           {{ if $thumbUrl }}
-            <img src="{{ $thumbUrl | safeURL }}" class="grid-thumbnail-img" alt="{{ .Title }}" loading="lazy" />
+            {{ if or (strings.HasSuffix (lower $thumbUrl) ".webm") (strings.HasSuffix (lower $thumbUrl) ".mp4") }}
+              <video src="{{ $thumbUrl | safeURL }}" class="grid-thumbnail-img" muted loop autoplay playsinline preload="metadata"></video>
+            {{ else }}
+              <img src="{{ $thumbUrl | safeURL }}" class="grid-thumbnail-img" alt="{{ .Title }}" loading="lazy" />
+            {{ end }}
           {{ else }}
             <div class="grid-thumbnail-fallback" style="background: {{ with .Params.bg_gradient }}{{ . }}{{ else }}#222{{ end }}"></div>
           {{ end }}
@@ -477,7 +493,11 @@
           <div class="desktop-post-card-thumb" onclick="closePostModal('modal-author-desktop'); scrollToPost({{ $index }})">
             <div class="thumb-media-wrapper">
               {{ if $deskThumbUrl }}
-                <img src="{{ $deskThumbUrl | safeURL }}" alt="{{ .Title }}" class="thumb-img" loading="lazy" />
+                {{ if or (strings.HasSuffix (lower $deskThumbUrl) ".webm") (strings.HasSuffix (lower $deskThumbUrl) ".mp4") }}
+                  <video src="{{ $deskThumbUrl | safeURL }}" class="thumb-img" muted loop autoplay playsinline preload="metadata"></video>
+                {{ else }}
+                  <img src="{{ $deskThumbUrl | safeURL }}" alt="{{ .Title }}" class="thumb-img" loading="lazy" />
+                {{ end }}
               {{ else }}
                 <div class="thumb-placeholder" style="background: {{ with .Params.bg_gradient }}{{ . }}{{ else }}#222{{ end }}"></div>
               {{ end }}

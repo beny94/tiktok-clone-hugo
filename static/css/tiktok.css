@@ -337,6 +337,13 @@ html, body {
   display: block;
 }
 
+/* Efek WebM / MP4 video background */
+.effect-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Efek Aerial (Ken Burns Zoom Slow Drift) */
 .effect-aerial {
   transform: scale(1.05);
